@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aitihya — India's Cultural Heritage Archive</title>
+    
+    <!-- Google Fonts for premium Indian Heritage branding -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons Library for premium visual symbols -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Dynamic Notification Banner -->
+    <div id="notification-banner" class="banner success" style="display: none;">
+        <i data-lucide="check" class="banner-icon-success"></i>
+        <i data-lucide="alert-circle" class="banner-icon-error" style="display: none;"></i>
+        <span id="notification-message"></span>
+    </div>
+
+    <!-- Header Section -->
+    <header>
+        <div class="logo-group" id="btn-header-home">
+            <div class="logo-icon">ऐ</div>
+            <div>
+                <h1>Aitihya <span class="hindi-tag">[ऐतिह्य]</span></h1>
+                <p class="subtitle">Preserving India's Cultural Memory.</p>
+            </div>
+        </div>
+        <div class="header-actions">
+            <button id="btn-back-dashboard" class="btn-secondary" style="display: none;">
+                <i data-lucide="arrow-left"></i> Dashboard
+            </button>
+            <button id="btn-create-trigger" class="btn-accent">
+                <i data-lucide="plus"></i> Create New Heritage Collection
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Workspace Container -->
+    <main id="main-content">
+        
+        <!-- SECTION 1: DASHBOARD & EXPLORE VIEW -->
+        <section id="view-dashboard" class="container animate-fade-in">
+            <!-- Welcome Banner -->
+            <div class="welcome-card border-gold">
+                <i data-lucide="sparkles" class="welcome-icon"></i>
+                <h2>Welcome to Aitihya Cultural Repository</h2>
+                <p>
+                    India's traditional crafts represent centuries of empirical knowledge and family legacies. Aitihya enables master artisans, historians, and local guilds to compile, refine, and weave historical procedures into living playbooks.
+                </p>
+                <div class="welcome-actions">
+                    <button id="btn-create-hero" class="btn-primary">
+                        <i data-lucide="plus"></i> Register First Heritage Collection
+                    </button>
+                    <button id="btn-seed-data" class="btn-secondary" style="border-style: dashed;">
+                        Seed Demo Heritage Playbooks
+                    </button>
+                </div>
+            </div>
+
+            <!-- Grid Header -->
+            <div class="section-header">
+                <h3>
+                    <i data-lucide="compass" class="saffron-icon"></i> Active Heritage Collections
+                </h3>
+                <span id="collections-counter">0 collections registered</span>
+            </div>
+
+            <!-- Empty State Container -->
+            <div id="dashboard-empty-state" class="empty-state-card border-gold">
+                <div class="empty-icon-container">
+                    <i data-lucide="file-text"></i>
+                </div>
+                <h3>No active collections.</h3>
+                <p>Start archiving India's heritage by creating your first collection above.</p>
+                <button id="btn-create-empty" class="btn-primary">Create Heritage Collection</button>
+            </div>
+
+            <!-- Collections Grid -->
+            <div id="collections-grid" class="collections-grid" style="display: none;">
+                <!-- Dynamically filled with javascript -->
+            </div>
+        </section>
+
+        <!-- SECTION 2: HERITAGE COLLECTION VIEW (Split-pane layout) -->
+        <section id="view-collection" class="animate-fade-in" style="display: none; flex-direction: column; flex: 1;">
+            
+            <!-- Path Tracking Header -->
+            <div class="path-bar">
+                <div class="path-info">
+                    <div class="path-breadcrumbs">
+                        <span id="breadcrumb-home" class="clickable">Collections</span>
+                        <span class="separator">/</span>
+                        <span id="path-author" class="badge-author">community-archive</span>
+                        <span class="separator">/</span>
+                        <span id="path-craft-name" class="craft-path">sankheda-woodwork</span>
+                    </div>
+                    <div class="region-info">
+                        <span>Region: <strong id="val-region">Gujarat</strong></span>
+                        <span id="badge-adopted" class="badge-adopted" style="display: none;">My Adopted Craft</span>
+                    </div>
+                </div>
+                
+                <div class="path-actions">
+                    <button id="btn-adopt-craft" class="btn-accent">
+                        <i data-lucide="git-branch"></i> Adopt Craft
+                    </button>
+                    <button id="btn-submit-contribution-trigger" class="btn-primary">
+                        <i data-lucide="git-pull-request"></i> Submit Proposed Contribution
+                    </button>
+                </div>
+            </div>
+
+            <!-- Split Pane -->
+            <div class="split-container">
+                
+                <!-- Left timeline panel (60%) -->
+                <div class="left-panel">
+                    <div class="timeline-card">
+                        <h3><i data-lucide="file-text"></i> Playbook Sequence (Living Heritage Playbook)</h3>
+                        <p class="panel-meta">This timeline records the physical steps of this handicraft. The sequence represents the canonical method.</p>
+                        
+                        <div id="timeline-steps" class="timeline-container">
+                            <!-- Filled dynamically -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right tabbed panel (40%) -->
+                <div class="right-panel">
+                    <div class="tab-card">
+                        
+                        <!-- Tab Bar -->
+                        <div class="tab-bar">
+                            <button id="tab-btn-scribe" class="tab-btn active">
+                                <i data-lucide="sparkles"></i> AI Cultural Scribe
+                            </button>
+                            <button id="tab-btn-contributions" class="tab-btn">
+                                <i data-lucide="git-pull-request"></i> Proposed Contributions (<span id="contributions-count">0</span>)
+                            </button>
+                        </div>
+
+                        <!-- Tab Content Areas -->
+                        <div class="tab-content">
+                            
+                            <!-- TAB A: AI CULTURAL SCRIBE -->
+                            <div id="tab-content-scribe" class="chat-container">
+                                <div class="scribe-header-alert">
+                                    <i data-lucide="info"></i>
+                                    <span>Gemini-Flash API active. Ask questions about tool dimensions, pigments, or heating times.</span>
+                                </div>
+                                <div id="chat-log" class="chat-log">
+                                    <!-- Filled dynamically -->
+                                </div>
+                                <form id="form-scribe-chat" class="chat-input-bar">
+                                    <input type="text" id="input-scribe" class="chat-input" placeholder="Ask about pigment binder ratios, drying duration..." required>
+                                    <button type="submit" id="btn-scribe-send" class="btn-primary">
+                                        <i data-lucide="send"></i>
+                                    </button>
+                                </form>
+                            </div>
+
+                            <!-- TAB B: PROPOSED CONTRIBUTIONS -->
+                            <div id="tab-content-contributions" class="contributions-panel" style="display: none;">
+                                <div class="contributions-header-alert">
+                                    <i data-lucide="help-circle"></i>
+                                    <div>
+                                        <strong>Role-Based Validation</strong>: Community proposals can only be woven into this heritage timeline if you are the current owner. Verify by checking if path starts with <code>artisan-you</code>.
+                                    </div>
+                                </div>
+                                <div id="contributions-list" class="contributions-list">
+                                    <!-- Filled dynamically -->
+                                </div>
+                            </div>
+
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer Section -->
+    <footer>
+        <p>Aitihya (ऐतिह्य) Handicraft Ledger &copy; <span id="current-year">2026</span>. Crafted with respect for India's living heritage.</p>
+        <p class="custom-terminology-guide">
+            Repositories &rarr; <strong>Heritage Collections</strong> | Forks &rarr; <strong>Adopt Craft</strong> | Pull Requests &rarr; <strong>Proposed Contributions</strong> | Merge &rarr; <strong>Approve & Weave into Heritage</strong>
+        </p>
+    </footer>
+
+    <!-- MODAL 1: CREATE HERITAGE COLLECTION PLAYBOOK WIZARD -->
+    <div id="modal-create-collection" class="modal-overlay" style="display: none;">
+        <div class="modal-card border-gold">
+            <div class="modal-header">
+                <h2><i data-lucide="plus" class="modal-header-icon"></i> Register Heritage Collection</h2>
+                <button type="button" class="btn-close-modal" id="btn-close-create">&times;</button>
+            </div>
+            <form id="form-create-collection">
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label class="form-label" for="input-craft-name">Craft Name</label>
+                        <input type="text" id="input-craft-name" class="form-input" placeholder="e.g., Sankheda Woodwork, Kutch Embroidery" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="input-region">Region of Origin</label>
+                        <input type="text" id="input-region" class="form-input" placeholder="e.g., Gujarat, Karnataka, Kashmir" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="input-steps">Foundational Steps (One step per line)</label>
+                        <textarea id="input-steps" rows="6" class="form-textarea" placeholder="Describe the initial steps of the process:&#10;Step 1...&#10;Step 2...&#10;Step 3..." required></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn-secondary btn-close-modal-btn" id="btn-cancel-create">Cancel</button>
+                    <button type="submit" class="btn-primary">Publish to Archive</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL 2: SUBMIT PROPOSED CONTRIBUTION -->
+    <div id="modal-submit-contribution" class="modal-overlay" style="display: none;">
+        <div class="modal-card border-gold">
+            <div class="modal-header">
+                <h2><i data-lucide="git-pull-request" class="modal-header-icon"></i> Submit Proposed Contribution</h2>
+                <button type="button" class="btn-close-modal" id="btn-close-contribution">&times;</button>
+            </div>
+            <form id="form-submit-contribution">
+                <div class="modal-body">
+                    <p class="modal-instructions">Suggest a step, ratio modification, or process correction. This will be submitted as a review item for the craft maintainers.</p>
+                    <div class="form-group">
+                        <label class="form-label" for="input-contribution-text">Step Description</label>
+                        <textarea id="input-contribution-text" rows="4" class="form-textarea" placeholder="e.g., Introduce a cooling phase of 30 minutes before varnishing to avoid air bubble formation." required></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn-secondary btn-close-modal-btn" id="btn-cancel-contribution">Cancel</button>
+                    <button type="submit" class="btn-primary">Submit for Review</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
